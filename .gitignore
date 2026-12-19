@@ -1,0 +1,22 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+.venv/
+.model_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+coverage/
+
+# Local secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Generated embeddings binary (reproducible via scripts/warm_models.py)
+data/corpus/embeddings.npy
+data/corpus/embeddings_meta.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db

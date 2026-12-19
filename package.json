@@ -1,0 +1,27 @@
+{
+  "name": "rag-mcp-project",
+  "version": "0.1.0",
+  "description": "TypeScript MCP Server + Python Hybrid RAG Engine (BM25 + Vector + RRF + Cross-Encoder Reranker) + Deterministic Citation Verification + 100-Case CI Eval Gate",
+  "type": "module",
+  "bin": {
+    "rag-mcp-server": "./dist/server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "test": "vitest run",
+    "eval": "python -m rag_engine.evaluate --ci-gate"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@supabase/supabase-js": "^2.49.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "corpus_size": 654,
+  "eval_size": 100,
+  "embed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "rerank_model": "BAAI/bge-reranker-v2-m3-int8",
+  "citation_verifier": {
+    "cases": 8,
+    "correct": 8,
+    "accuracy": 1.0
+  },
+  "modes": [
+    {
+      "mode": "bm25_naive",
+      "grounded_queries": 75,
+      "trap_queries": 25,
+      "recall_at_1": 0.48,
+      "recall_at_5": 0.7733,
+      "mrr_at_10": 0.6045,
+      "ndcg_at_5": 0.5992,
+      "refusal_accuracy": 0.84,
+      "false_refusal_rate": 0.0,
+      "p50_ms": 0.66,
+      "p95_ms": 0.91,
+      "by_category": {
+        "colloquial_paraphrase": {
+          "n": 20,
+          "recall_5": 0.5,
+          "mrr_10": 0.2742,
+          "false_refusals": 0
+        },
+        "court_decision": {
+          "n": 15,
+          "recall_5": 0.8667,
+          "mrr_10": 0.7083,
+          "false_refusals": 0
+        },
+        "exact_citation": {
+          "n": 20,
+          "recall_5": 0.9,
+          "mrr_10": 0.725,
+          "false_refusals": 0
+        },
+        "morphological_tr": {
+          "n": 20,
+          "recall_5": 0.85,
+          "mrr_10": 0.7364,
+          "false_refusals": 0
+        },
+        "out_of_corpus_trap": {
+          "n": 25,
+          "refusal_rate": 0.84
+        }
+      }
+    },
+    {
+      "mode": "vector_only",
+      "grounded_queries": 75,
+      "trap_queries": 25,
+      "recall_at_1": 0.2667,
+      "recall_at_5": 0.56,
+      "mrr_at_10": 0.3854,
+      "ndcg_at_5": 0.3856,
+      "refusal_accuracy": 0.96,
+      "false_refusal_rate": 0.0267,
+      "p50_ms": 4.49,
+      "p95_ms": 5.2,
+      "by_category": {
+        "colloquial_paraphrase": {
+          "n": 20,
+          "recall_5": 0.4,
+          "mrr_10": 0.2138,
+          "false_refusals": 2
+        },
+        "court_decision": {
+          "n": 15,
+          "recall_5": 0.4,
+          "mrr_10": 0.3203,
+          "false_refusals": 0
+        },
+        "exact_citation": {
+          "n": 20,
+          "recall_5": 0.65,
+          "mrr_10": 0.4562,
+          "false_refusals": 0
+        },
+        "morphological_tr": {
+          "n": 20,
+          "recall_5": 0.75,
+          "mrr_10": 0.535,
+          "false_refusals": 0
+        },
+        "out_of_corpus_trap": {
+          "n": 25,
+          "refusal_rate": 0.96
+        }
+      }
+    },
+    {
+      "mode": "hybrid_rrf",
+      "grounded_queries": 75,
+      "trap_queries": 25,
+      "recall_at_1": 0.6267,
+      "recall_at_5": 0.8267,
+      "mrr_at_10": 0.719,
+      "ndcg_at_5": 0.7242,
+      "refusal_accuracy": 0.88,
+      "false_refusal_rate": 0.0,
+      "p50_ms": 5.83,
+      "p95_ms": 7.21,
+      "by_category": {
+        "colloquial_paraphrase": {
+          "n": 20,
+          "recall_5": 0.55,
+          "mrr_10": 0.4033,
+          "false_refusals": 0
+        },
+        "court_decision": {
+          "n": 15,
+          "recall_5": 1.0,
+          "mrr_10": 0.8,
+          "false_refusals": 0
+        },
+        "exact_citation": {
+          "n": 20,
+          "recall_5": 1.0,
+          "mrr_10": 1.0,
+          "false_refusals": 0
+        },
+        "morphological_tr": {
+          "n": 20,
+          "recall_5": 0.8,
+          "mrr_10": 0.6931,
+          "false_refusals": 0
+        },
+        "out_of_corpus_trap": {
+          "n": 25,
+          "refusal_rate": 0.88
+        }
+      }
+    },
+    {
+      "mode": "hybrid_rrf_rerank",
+      "grounded_queries": 75,
+      "trap_queries": 25,
+      "recall_at_1": 0.68,
+      "recall_at_5": 0.8533,
+      "mrr_at_10": 0.7531,
+      "ndcg_at_5": 0.7576,
+      "refusal_accuracy": 0.96,
+      "false_refusal_rate": 0.0267,
+      "p50_ms": 1343.01,
+      "p95_ms": 1529.37,
+      "by_category": {
+        "colloquial_paraphrase": {
+          "n": 20,
+          "recall_5": 0.55,
+          "mrr_10": 0.485,
+          "false_refusals": 2
+        },
+        "court_decision": {
+          "n": 15,
+          "recall_5": 1.0,
+          "mrr_10": 0.8,
+          "false_refusals": 0
+        },
+        "exact_citation": {
+          "n": 20,
+          "recall_5": 1.0,
+          "mrr_10": 1.0,
+          "false_refusals": 0
+        },
+        "morphological_tr": {
+          "n": 20,
+          "recall_5": 0.9,
+          "mrr_10": 0.7392,
+          "false_refusals": 0
+        },
+        "out_of_corpus_trap": {
+          "n": 25,
+          "refusal_rate": 0.96
+        }
+      }
+    }
+  ],
+  "ci_gate": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "hybrid_rrf_rerank Recall@5 >= 0.85",
+        "actual": 0.8533,
+        "threshold": ">= 0.85",
+        "passed": true
+      },
+      {
+        "name": "hybrid_rrf_rerank MRR@10 >= 0.75",
+        "actual": 0.7531,
+        "threshold": ">= 0.75",
+        "passed": true
+      },
+      {
+        "name": "hybrid_rrf_rerank beats bm25_naive on MRR@10",
+        "actual": 0.1486,
+        "threshold": "> 0",
+        "passed": true
+      },
+      {
+        "name": "hybrid_rrf_rerank beats vector_only on MRR@10",
+        "actual": 0.3677,
+        "threshold": "> 0",
+        "passed": true
+      },
+      {
+        "name": "hybrid_rrf_rerank beats bm25_naive on Recall@5",
+        "actual": 0.08,
+        "threshold": "> 0",
+        "passed": true
+      },
+      {
+        "name": "hybrid_rrf_rerank beats vector_only on Recall@5",
+        "actual": 0.2933,
+        "threshold": "> 0",
+        "passed": true
+      },
+      {
+        "name": "Refusal Accuracy >= 0.88",
+        "actual": 0.96,
+        "threshold": ">= 0.88",
+        "passed": true
+      },
+      {
+        "name": "Citation Verifier Accuracy == 1.0",
+        "actual": 1.0,
+        "threshold": "== 1.0",
+        "passed": true
+      }
+    ]
+  }
+}

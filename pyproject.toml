@@ -1,0 +1,16 @@
+[project]
+name = "rag-mcp-engine"
+version = "0.1.0"
+description = "Hybrid Turkish Legal RAG (BM25 + Dense Vector + RRF + Cross-Encoder Reranker) with 100-case automated CI eval benchmark and MCP JSON-RPC bridge"
+requires-python = ">=3.11"
+dependencies = [
+    "fastembed>=0.4.0",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.26.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["python"]
+testpaths = ["python/tests"]
+addopts = "-v"
