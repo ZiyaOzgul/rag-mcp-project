@@ -20,6 +20,12 @@ import numpy as np
 from rag_engine.citations import verify_citations
 from rag_engine.retriever import PROJECT_ROOT, RETRIEVAL_MODES, HybridLegalRetriever
 
+# Model scores differ slightly between CPUs, enough to swap two near-tied results. One swap at rank 1
+# costs 0.0067 MRR and one lost hit costs 0.0133 Recall over 75 grounded queries, so the floors sit
+# about one question below the recorded results (0.8533 and 0.7531).
+MIN_RECALL_AT_5 = 0.84
+MIN_MRR_AT_10 = 0.74
+
 DEFAULT_EVAL_PATH = PROJECT_ROOT / "data" / "eval" / "golden_100.jsonl"
 RESULTS_JSON = PROJECT_ROOT / "benchmarks" / "latest_results.json"
 REPORT_MD = PROJECT_ROOT / "benchmarks" / "latest_report.md"
@@ -197,16 +203,16 @@ def check_ci_gate(modes: list[dict[str, Any]], cite_eval: dict[str, Any]) -> dic
 
     checks = [
         {
-            "name": "hybrid_rrf_rerank Recall@5 >= 0.85",
+            "name": f"hybrid_rrf_rerank Recall@5 >= {MIN_RECALL_AT_5}",
             "actual": hybrid_rr["recall_at_5"],
-            "threshold": ">= 0.85",
-            "passed": hybrid_rr["recall_at_5"] >= 0.85,
+            "threshold": f">= {MIN_RECALL_AT_5}",
+            "passed": hybrid_rr["recall_at_5"] >= MIN_RECALL_AT_5,
         },
         {
-            "name": "hybrid_rrf_rerank MRR@10 >= 0.75",
+            "name": f"hybrid_rrf_rerank MRR@10 >= {MIN_MRR_AT_10}",
             "actual": hybrid_rr["mrr_at_10"],
-            "threshold": ">= 0.75",
-            "passed": hybrid_rr["mrr_at_10"] >= 0.75,
+            "threshold": f">= {MIN_MRR_AT_10}",
+            "passed": hybrid_rr["mrr_at_10"] >= MIN_MRR_AT_10,
         },
         {
             "name": "hybrid_rrf_rerank beats bm25_naive on MRR@10",

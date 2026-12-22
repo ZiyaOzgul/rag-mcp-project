@@ -77,7 +77,7 @@ Citation verifier synthetic check (`eval_citation_verifier`): `100.0%` (`8/8`).
 
 Every push/PR runs `pytest -q`, `python -m rag_engine.evaluate --ci-gate`, `npm run build`, and `npm test` (real MCP stdio client-server handshake). `--ci-gate` fails if:
 
-- `hybrid_rrf_rerank` `Recall@5 < 0.85` or `MRR@10 < 0.75`
+- `hybrid_rrf_rerank` `Recall@5 < 0.84` or `MRR@10 < 0.74`. These floors sit about one question below the recorded results, because model scores differ slightly between CPUs and a single swapped near-tie moves MRR@10 by `0.0067` or more. The gate will therefore not catch a one-question regression.
 - `hybrid_rrf_rerank` fails to beat both `bm25_naive` and `vector_only` on `MRR@10` and `Recall@5`
 - `Refusal Accuracy < 0.88`
 - Citation verifier accuracy `!= 1.0`
@@ -118,7 +118,7 @@ No API keys are required for local indexing, tests, eval, or MCP usage.
 # Python venv + ONNX model cache + embeddings
 python -m venv .venv
 .venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
-pip install fastembed rank-bm25 numpy pytest
+pip install fastembed==0.10.0 onnxruntime==1.32.0 tokenizers==0.23.3 rank-bm25==0.2.2 numpy==2.5.5 pytest==9.2.0
 python scripts/warm_models.py
 
 # Unit tests + 100-case eval gate

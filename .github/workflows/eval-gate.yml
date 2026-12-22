@@ -32,7 +32,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install fastembed rank-bm25 numpy pytest
+          pip install fastembed==0.10.0 onnxruntime==1.32.0 tokenizers==0.23.3 rank-bm25==0.2.2 numpy==2.5.5 pytest==9.2.0
 
       - name: Warm ONNX models & build corpus embeddings
         run: python scripts/warm_models.py

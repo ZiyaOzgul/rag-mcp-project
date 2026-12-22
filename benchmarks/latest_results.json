@@ -186,15 +186,15 @@
     "passed": true,
     "checks": [
       {
-        "name": "hybrid_rrf_rerank Recall@5 >= 0.85",
+        "name": "hybrid_rrf_rerank Recall@5 >= 0.84",
         "actual": 0.8533,
-        "threshold": ">= 0.85",
+        "threshold": ">= 0.84",
         "passed": true
       },
       {
-        "name": "hybrid_rrf_rerank MRR@10 >= 0.75",
+        "name": "hybrid_rrf_rerank MRR@10 >= 0.74",
         "actual": 0.7531,
-        "threshold": ">= 0.75",
+        "threshold": ">= 0.74",
         "passed": true
       },
       {

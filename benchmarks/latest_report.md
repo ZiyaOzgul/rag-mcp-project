@@ -27,8 +27,8 @@
 
 ## CI Gate Status: **PASS**
 
-- [PASS] hybrid_rrf_rerank Recall@5 >= 0.85: `0.8533` (threshold: `>= 0.85`)
-- [PASS] hybrid_rrf_rerank MRR@10 >= 0.75: `0.7531` (threshold: `>= 0.75`)
+- [PASS] hybrid_rrf_rerank Recall@5 >= 0.84: `0.8533` (threshold: `>= 0.84`)
+- [PASS] hybrid_rrf_rerank MRR@10 >= 0.74: `0.7531` (threshold: `>= 0.74`)
 - [PASS] hybrid_rrf_rerank beats bm25_naive on MRR@10: `0.1486` (threshold: `> 0`)
 - [PASS] hybrid_rrf_rerank beats vector_only on MRR@10: `0.3677` (threshold: `> 0`)
 - [PASS] hybrid_rrf_rerank beats bm25_naive on Recall@5: `0.08` (threshold: `> 0`)
